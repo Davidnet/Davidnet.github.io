@@ -29,7 +29,7 @@ article>h3{font:500 clamp(24px,3.5vw,30px)/1.2 Georgia,"Times New Roman",serif;l
 .table-scroll caption{caption-side:bottom;text-align:left;padding-top:10px;font:15px/1.55 system-ui,sans-serif;color:var(--muted)}
 .table-scroll:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 </style><main><article><h1>Getting Nemotron-3.5-Lightning running on four TPU chips</h1>
-<p><em>David Cardozo</em></p>
+<p><em>David Cardozo</em> · <a href="https://github.com/Davidnet/nemotron-3.5-lightning-tpu">Code on GitHub</a></p>
 <p>I got to know Nemotron-3-Nano while co-authoring <a href="https://proceedings.scipy.org/articles/gcwu7766"><em>Opening the Black Box</em></a>, a SciPy paper on how the model chooses which tool to call. For #tpu-sprint, I used my compute credits from the TPU Builders community to try serving Nano’s newer sibling, Nemotron-3.5-Lightning, on four TPU chips.</p>
 <p>I figured getting Lightning to run well would take some care. Each request has its own Transformer attention cache and Mamba-2 state. In a mixture-of-experts layer, the model routes each token to a few of 128 small expert networks, so two tokens in a row can need different weights. Before I could measure how fast it ran, I had to get a token back.</p>
 <p>I gave <code>tpu-agent-suite</code> a one-line brief.</p>
